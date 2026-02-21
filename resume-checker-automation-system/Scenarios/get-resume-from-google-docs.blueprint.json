@@ -1,0 +1,61 @@
+{
+  "name": "Get Resume From Google Docs",
+  "flow": [
+    {
+      "id": 1,
+      "module": "regexp:Parser",
+      "version": 1,
+      "parameters": {
+        "pattern": "/d/(?<docId>[^/]+)/",
+        "global": false,
+        "sensitive": true,
+        "multiline": false,
+        "singleline": false,
+        "continueWhenNoRes": false
+      },
+      "mapper": {
+        "text": "{{var.input.Resume_link}}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-docs:getADocument",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "document": "{{1.docId}}",
+        "select": "map",
+        "includeTabsContent": false,
+        "filter": "image"
+      }
+    },
+    {
+      "id": 3,
+      "module": "scenario-service:ReturnData",
+      "version": 2,
+      "mapper": {
+        "Resume_content": "{{2.body.content}}"
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1
+  },
+  "io": {
+    "input_spec": [
+      {
+        "name": "Resume_link",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "output_spec": [
+      {
+        "name": "Resume_content",
+        "type": "text",
+        "required": true
+      }
+    ]
+  }
+}

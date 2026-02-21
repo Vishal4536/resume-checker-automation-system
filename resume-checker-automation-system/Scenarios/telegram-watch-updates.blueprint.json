@@ -1,0 +1,42 @@
+{
+  "name": "Telegram Watch Updates",
+  "flow": [
+    {
+      "id": 1,
+      "module": "telegram:WatchUpdates",
+      "version": 1,
+      "parameters": {}
+    },
+    {
+      "id": 2,
+      "module": "ai-agent:RunAnAIAgent",
+      "version": 0,
+      "parameters": {},
+      "mapper": {
+        "messages": "User message received from Telegram bot. Process and respond accordingly."
+      }
+    },
+    {
+      "id": 3,
+      "module": "scenario-service:ReturnData",
+      "version": 2,
+      "mapper": {
+        "Chat_ID": "{{1.message.chat.id}}"
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1
+  },
+  "io": {
+    "input_spec": [],
+    "output_spec": [
+      {
+        "name": "Chat_ID",
+        "type": "text",
+        "required": true
+      }
+    ]
+  }
+}

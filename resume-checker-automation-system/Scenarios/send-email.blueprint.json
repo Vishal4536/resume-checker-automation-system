@@ -1,0 +1,48 @@
+{
+  "name": "Send Email",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "to": [
+          "{{var.input.To}}"
+        ],
+        "subject": "Resume Evaluation Report",
+        "bodyType": "collection",
+        "contents": [
+          {
+            "text": "{{var.input.content}}"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  },
+  "io": {
+    "input_spec": [
+      {
+        "name": "To",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "content",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "output_spec": []
+  }
+}

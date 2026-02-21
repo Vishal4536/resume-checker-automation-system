@@ -1,0 +1,35 @@
+{
+  "name": "Send Telegram Message",
+  "flow": [
+    {
+      "id": 1,
+      "module": "telegram:SendReplyMessage",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "chatId": "{{var.input.Chat_ID}}",
+        "text": "{{var.input.Message}}",
+        "replyMarkupAssembleType": "reply_markup_enter"
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1
+  },
+  "io": {
+    "input_spec": [
+      {
+        "name": "Chat_ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "Message",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "output_spec": []
+  }
+}
